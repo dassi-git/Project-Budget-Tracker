@@ -1,0 +1,62 @@
+<div class="projects-container">
+  <h1>Project Management Dashboard</h1>
+
+  <!-- Statistics Section -->
+  <div class="statistics-box">
+    <h2>סך התקציב המנוצל בכל הפרויקטים: {{ getTotalUsedBudget() | number:'1.2-2' }} ש"ח</h2>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading">
+    <p>טוען נתונים...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error" class="error">
+    <p>{{ error }}</p>
+    <button (click)="loadProjects()">נסה שוב</button>
+  </div>
+
+  <!-- Projects Table -->
+  <div *ngIf="!loading && !error" class="table-container">
+    <table class="projects-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Project Name</th>
+          <th>Description</th>
+          <th>Total Budget (₪)</th>
+          <th>Used Budget (₪)</th>
+          <th>Remaining Budget (₪)</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let project of projects" [class.overrun]="hasOverrun(project)">
+          <td>{{ project.id }}</td>
+          <td>{{ project.name }}</td>
+          <td>{{ project.description || '-' }}</td>
+          <td>{{ project.totalBudget | number:'1.2-2' }}</td>
+          <td>{{ project.usedBudget | number:'1.2-2' }}</td>
+          <td [class.negative]="getRemainingBudget(project) < 0">
+            {{ getRemainingBudget(project) | number:'1.2-2' }}
+          </td>
+          <td>{{ project.startDate ? (project.startDate | date:'dd/MM/yyyy') : '-' }}</td>
+          <td>{{ project.endDate ? (project.endDate | date:'dd/MM/yyyy') : '-' }}</td>
+          <td>
+            <button class="btn-add-expense" (click)="addExpense(project)">
+              הוסף הוצאה
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Empty State -->
+    <div *ngIf="projects.length === 0" class="empty-state">
+      <p>לא נמצאו פרויקטים</p>
+    </div>
+  </div>
+</div>
