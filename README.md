@@ -9,7 +9,7 @@ A small full-stack app for tracking project budgets: each project has a total bu
 - List all projects, with the remaining budget for each one
 - **Budget overruns:** projects whose used budget exceeds the total, filtered on the server
 - Add an expense to a project. The amount is validated and concurrency conflicts return `409`
-- `RemainingBudget` is a column computed by the database, so it is always in sync with the budget fields
+- `RemainingBudget` is mapped as a database-computed column (`TotalBudget - UsedBudget`). The repository does not create the table, so the column must be defined that way when the table is created (see below)
 
 ## API
 
@@ -23,7 +23,19 @@ A small full-stack app for tracking project budgets: each project has a total bu
 
 Requirements: .NET 9 SDK, SQL Server LocalDB, Node.js and the Angular CLI.
 
-The repository has no EF migrations. The server expects an existing `Projects` table in which `RemainingBudget` is a computed column.
+The repository has no EF migrations, so create the `Projects` table yourself, in the database named in `appsettings.json` (`CustomerSupportDB`):
+
+```sql
+CREATE TABLE Projects (
+    Id              INT IDENTITY(1,1) PRIMARY KEY,
+    ProjectName     NVARCHAR(200)  NOT NULL,
+    TotalBudget     DECIMAL(18,2)  NOT NULL,
+    UsedBudget      DECIMAL(18,2)  NOT NULL,
+    IsActive        BIT            NOT NULL,
+    EndDate         DATETIME2      NULL,
+    RemainingBudget AS (TotalBudget - UsedBudget)
+);
+```
 
 ```bash
 # Server: https://localhost:7226
