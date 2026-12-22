@@ -1,9 +1,7 @@
 export interface Project {
   id: number;
-  name: string;
+  projectName: string;
   totalBudget: number;
   usedBudget: number;
-  description?: string;
-  startDate?: string;
   endDate?: string;
 }

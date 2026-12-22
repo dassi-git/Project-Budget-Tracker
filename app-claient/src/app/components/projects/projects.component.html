@@ -24,11 +24,9 @@
         <tr>
           <th>ID</th>
           <th>Project Name</th>
-          <th>Description</th>
           <th>Total Budget (₪)</th>
           <th>Used Budget (₪)</th>
           <th>Remaining Budget (₪)</th>
-          <th>Start Date</th>
           <th>End Date</th>
           <th>Actions</th>
         </tr>
@@ -36,14 +34,12 @@
       <tbody>
         <tr *ngFor="let project of projects" [class.overrun]="hasOverrun(project)">
           <td>{{ project.id }}</td>
-          <td>{{ project.name }}</td>
-          <td>{{ project.description || '-' }}</td>
+          <td>{{ project.projectName }}</td>
           <td>{{ project.totalBudget | number:'1.2-2' }}</td>
           <td>{{ project.usedBudget | number:'1.2-2' }}</td>
           <td [class.negative]="getRemainingBudget(project) < 0">
             {{ getRemainingBudget(project) | number:'1.2-2' }}
           </td>
-          <td>{{ project.startDate ? (project.startDate | date:'dd/MM/yyyy') : '-' }}</td>
           <td>{{ project.endDate ? (project.endDate | date:'dd/MM/yyyy') : '-' }}</td>
           <td>
             <button class="btn-add-expense" (click)="addExpense(project)">

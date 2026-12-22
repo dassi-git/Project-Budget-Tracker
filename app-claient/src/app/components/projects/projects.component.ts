@@ -73,7 +73,7 @@ export class ProjectsComponent implements OnInit {
    * Add expense to a project
    */
   addExpense(project: Project): void {
-    const amountStr = prompt(`הכנס סכום הוצאה עבור פרויקט "${project.name}":`);
+    const amountStr = prompt(`הכנס סכום הוצאה עבור פרויקט "${project.projectName}":`);
     
     if (amountStr === null) {
       return; // User cancelled
