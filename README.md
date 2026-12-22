@@ -2,6 +2,8 @@
 
 A small full-stack app for tracking project budgets: each project has a total budget and the amount used so far. Expenses can be added to a project, and projects that went over budget are shown on their own.
 
+![The project list: projects over budget are shown in red, with the total used budget above](docs/projects.png)
+
 ## Features
 
 - List all projects, with the remaining budget for each one
